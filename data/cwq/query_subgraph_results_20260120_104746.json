@@ -1,0 +1,421 @@
+[
+  {
+    "original_data": {
+      "ID": "WebQTrn-3048_ae9a833cf2cca30c1c9725fc6a167794",
+      "compositionality_type": "composition",
+      "created": "2018-02-13T01:08:40",
+      "machine_question": "what was the the country that contains Africa Proconsularis political system",
+      "question": "The country that contains Africa Proconsularis has what political system ?",
+      "sparql": "PREFIX ns: <http://rdf.freebase.com/ns/>\nSELECT DISTINCT ?x\nWHERE {\nFILTER (?x != ?c)\nFILTER (!isLiteral(?x) OR lang(?x) = '' OR langMatches(lang(?x), 'en'))\n?c ns:location.country.administrative_divisions ns:m.02d53g . \n?c ns:location.country.form_of_government ?x .\n}\n",
+      "webqsp_ID": "WebQTrn-3048",
+      "webqsp_question": "what was the roman political system",
+      "topic_entity": {
+        "m.02d53g": "Africa Proconsularis"
+      },
+      "answer": "Autocracy",
+      "qid_topic_entity": {
+        "Q181238": "Africa Proconsularis"
+      }
+    },
+    "question": "The country that contains Africa Proconsularis has what political system ?",
+    "query_subgraph": {
+      "query_type": "2-hop",
+      "anchor_entity": "Africa Proconsularis",
+      "steps": [
+        {
+          "step_id": 1,
+          "head": "Africa Proconsularis",
+          "relation": "located_in_country",
+          "tail": "?country"
+        },
+        {
+          "step_id": 2,
+          "head": "?country",
+          "relation": "has_political_system",
+          "tail": "?political_system"
+        }
+      ],
+      "description": "First find the country that contains Africa Proconsularis (variable ?country), then query the political system of that country (?political_system)."
+    },
+    "processed_at": "2026-01-20T10:47:53.268978"
+  },
+  {
+    "original_data": {
+      "ID": "WebQTest-1785_2cbb2cad29c6e861c886d3c4a8eb3ce9",
+      "compositionality_type": "comparative",
+      "created": "2017-10-26T11:32:06",
+      "machine_question": "what was kim richards in and is the film was released after 1978",
+      "question": "What movies was Kim Richards in that were released after 1978?",
+      "sparql": "PREFIX ns: <http://rdf.freebase.com/ns/>\nSELECT DISTINCT ?x\nWHERE {\nFILTER (?x != ns:m.08l257)\nFILTER (!isLiteral(?x) OR lang(?x) = '' OR langMatches(lang(?x), 'en'))\nns:m.08l257 ns:film.actor.film ?y .\n?y ns:film.performance.film ?x .\n?x ns:film.film.initial_release_date ?num .\nFILTER (?num > \"1978\"^^xsd:dateTime) . \n}",
+      "webqsp_ID": "WebQTest-1785",
+      "webqsp_question": "what was kim richards in",
+      "topic_entity": {
+        "m.08l257": "Kim Richards"
+      },
+      "answer": "Race to Witch Mountain",
+      "qid_topic_entity": {
+        "Q587156": "Kim Richards"
+      }
+    },
+    "question": "What movies was Kim Richards in that were released after 1978?",
+    "query_subgraph": {
+      "query_type": "2-hop",
+      "anchor_entity": "Kim Richards",
+      "steps": [
+        {
+          "step_id": 1,
+          "head": "Kim Richards",
+          "relation": "acted_in",
+          "tail": "?movie"
+        },
+        {
+          "step_id": 2,
+          "head": "?movie",
+          "relation": "release_year",
+          "tail": "?year"
+        }
+      ],
+      "description": "First find all movies that Kim Richards acted in (variable ?movie), then filter those movies to only include ones with release year after 1978."
+    },
+    "processed_at": "2026-01-20T10:47:58.629909"
+  },
+  {
+    "original_data": {
+      "ID": "WebQTrn-2057_5d012d4a5a946880162135e9a08ba1d3",
+      "compositionality_type": "composition",
+      "created": "2018-02-12T23:19:38",
+      "machine_question": "what money does the country that has the national anthem National Anthem of Guatemala use",
+      "question": "The country that has the national anthem National Anthem of Guatemala uses what type of money?",
+      "sparql": "PREFIX ns: <http://rdf.freebase.com/ns/>\nSELECT DISTINCT ?x\nWHERE {\nFILTER (?x != ?c)\nFILTER (!isLiteral(?x) OR lang(?x) = '' OR langMatches(lang(?x), 'en'))\n?c ns:location.country.national_anthem ?k .\n?k ns:government.national_anthem_of_a_country.anthem ns:m.01j64_ . \n?c ns:location.country.currency_used ?x .\n}\n",
+      "webqsp_ID": "WebQTrn-2057",
+      "webqsp_question": "what money does guatemala use",
+      "topic_entity": {
+        "m.01j64_": "National Anthem of Guatemala"
+      },
+      "answer": "Guatemalan quetzal",
+      "qid_topic_entity": {
+        "Q266593": "National Anthem of Guatemala"
+      }
+    },
+    "question": "The country that has the national anthem National Anthem of Guatemala uses what type of money?",
+    "query_subgraph": {
+      "query_type": "2-hop",
+      "anchor_entity": "National Anthem of Guatemala",
+      "steps": [
+        {
+          "step_id": 1,
+          "head": "National Anthem of Guatemala",
+          "relation": "belongs_to_country",
+          "tail": "?country"
+        },
+        {
+          "step_id": 2,
+          "head": "?country",
+          "relation": "uses_currency",
+          "tail": "?currency_type"
+        }
+      ],
+      "description": "First find the country to which the National Anthem of Guatemala belongs (variable ?country), then query the type of currency used by that country (?currency_type)."
+    },
+    "processed_at": "2026-01-20T10:48:04.291885"
+  },
+  {
+    "original_data": {
+      "ID": "WebQTest-1560_e80770095f92ecd052902b5f9850c636",
+      "compositionality_type": "superlative",
+      "created": "2017-10-26T10:54:01",
+      "machine_question": "who founded new york university and is the politician that ended his/her government position latest",
+      "question": "Which founder of New York University ended his/her government position latest?",
+      "sparql": "PREFIX ns: <http://rdf.freebase.com/ns/>\nSELECT DISTINCT ?x\nWHERE {\nFILTER (?x != ns:m.0bwfn)\nFILTER (!isLiteral(?x) OR lang(?x) = '' OR langMatches(lang(?x), 'en'))\nns:m.0bwfn ns:organization.organization.founders ?x .\n?x ns:government.politician.government_positions_held ?c .\n?c ns:government.government_position_held.to ?num .\n}\nORDER BY DESC(?num) LIMIT 1",
+      "webqsp_ID": "WebQTest-1560",
+      "webqsp_question": "who founded new york university",
+      "topic_entity": {
+        "m.0bwfn": "New York University"
+      },
+      "answer": "Albert Gallatin",
+      "qid_topic_entity": {
+        "Q49210": "New York University"
+      }
+    },
+    "question": "Which founder of New York University ended his/her government position latest?",
+    "query_subgraph": {
+      "query_type": "multi-hop",
+      "anchor_entity": "New York University",
+      "steps": [
+        {
+          "step_id": 1,
+          "head": "New York University",
+          "relation": "founder",
+          "tail": "?founders"
+        },
+        {
+          "step_id": 2,
+          "head": "?founders",
+          "relation": "held_government_position",
+          "tail": "?positions"
+        },
+        {
+          "step_id": 3,
+          "head": "?positions",
+          "relation": "end_date",
+          "tail": "?end_dates"
+        }
+      ],
+      "description": "First, find all founders of New York University (?founders). Then, for each founder, identify the government positions they held (?positions). Finally, determine the end dates of those positions (?end_dates) to find which founder's government position ended latest."
+    },
+    "processed_at": "2026-01-20T10:48:12.099685"
+  },
+  {
+    "original_data": {
+      "ID": "WebQTest-12_a91de216aa67ef8beef840ad8ad1d1be",
+      "compositionality_type": "conjunction",
+      "created": "2017-10-26T06:43:21",
+      "machine_question": "who is governor of ohio 2011 and who died in Marietta",
+      "question": "What 2011 governor of Ohio passed away in Marietta?",
+      "sparql": "PREFIX ns: <http://rdf.freebase.com/ns/>\nSELECT DISTINCT ?x\nWHERE {\nFILTER (?x != ns:m.05kkh)\nFILTER (!isLiteral(?x) OR lang(?x) = '' OR langMatches(lang(?x), 'en'))\nns:m.05kkh ns:government.governmental_jurisdiction.governing_officials ?y .\n?y ns:government.government_position_held.office_holder ?x .\n?y ns:government.government_position_held.basic_title ns:m.0fkvn .\nFILTER(NOT EXISTS {?y ns:government.government_position_held.from ?sk0} || \nEXISTS {?y ns:government.government_position_held.from ?sk1 . \nFILTER(xsd:datetime(?sk1) <= \"2011-12-31\"^^xsd:dateTime) })\nFILTER(NOT EXISTS {?y ns:government.government_position_held.to ?sk2} || \nEXISTS {?y ns:government.government_position_held.to ?sk3 . \nFILTER(xsd:datetime(?sk3) >= \"2011-01-01\"^^xsd:dateTime) })\n?x ns:people.deceased_person.place_of_death ns:m.0z33s . \n}",
+      "webqsp_ID": "WebQTest-12",
+      "webqsp_question": "who is governor of ohio 2011",
+      "topic_entity": {
+        "m.05kkh": "Ohio",
+        "m.0fkvn": "Governor",
+        "m.0z33s": "Marietta"
+      },
+      "answer": "Return J. Meigs, Jr.",
+      "qid_topic_entity": {
+        "Q1397": "Ohio",
+        "Q132050": "Governor",
+        "Q985482": "Marietta"
+      }
+    },
+    "question": "What 2011 governor of Ohio passed away in Marietta?",
+    "query_subgraph": {
+      "query_type": "2-hop",
+      "anchor_entity": "Ohio",
+      "steps": [
+        {
+          "step_id": 1,
+          "head": "Ohio",
+          "relation": "governor_in_year",
+          "tail": "?governor"
+        },
+        {
+          "step_id": 2,
+          "head": "?governor",
+          "relation": "died_in_location",
+          "tail": "?death_location"
+        }
+      ],
+      "description": "First find the governor of Ohio in 2011 (variable ?governor), then check where that governor passed away to see if it matches Marietta."
+    },
+    "processed_at": "2026-01-20T10:48:17.909795"
+  },
+  {
+    "original_data": {
+      "ID": "WebQTest-537_2229bda45800254a8ecdea64c577ca0a",
+      "compositionality_type": "conjunction",
+      "created": "2017-10-26T08:08:33",
+      "machine_question": "what has charlie hunnam been in and that was directed by Stuart Rose",
+      "question": "What movie was Charlie Hunnam in that was directed by Stuart Rose?",
+      "sparql": "PREFIX ns: <http://rdf.freebase.com/ns/>\nSELECT DISTINCT ?x\nWHERE {\nFILTER (?x != ns:m.057yk8)\nFILTER (!isLiteral(?x) OR lang(?x) = '' OR langMatches(lang(?x), 'en'))\nns:m.057yk8 ns:film.actor.film ?y .\n?y ns:film.performance.film ?x .\n?x ns:film.film.film_art_direction_by ns:m.08yqpl6 . \n}",
+      "webqsp_ID": "WebQTest-537",
+      "webqsp_question": "what has charlie hunnam been in",
+      "topic_entity": {
+        "m.057yk8": "Charlie Hunnam",
+        "m.08yqpl6": "Stuart Rose"
+      },
+      "answer": "Children of Men",
+      "qid_topic_entity": {
+        "Q356294": "Charlie Hunnam"
+      }
+    },
+    "question": "What movie was Charlie Hunnam in that was directed by Stuart Rose?",
+    "query_subgraph": {
+      "query_type": "2-hop",
+      "anchor_entity": "Charlie Hunnam",
+      "steps": [
+        {
+          "step_id": 1,
+          "head": "Charlie Hunnam",
+          "relation": "acted_in",
+          "tail": "?movie"
+        },
+        {
+          "step_id": 2,
+          "head": "?movie",
+          "relation": "directed_by",
+          "tail": "Stuart Rose"
+        }
+      ],
+      "description": "First find movies that Charlie Hunnam acted in (variable ?movie), then filter those movies to only include ones directed by Stuart Rose."
+    },
+    "processed_at": "2026-01-20T10:48:23.437593"
+  },
+  {
+    "original_data": {
+      "ID": "WebQTest-743_97d1854efab5172bdfe763781a23257e",
+      "compositionality_type": "conjunction",
+      "created": "2017-10-26T08:35:27",
+      "machine_question": "what was the name of jfk 's brothers and that work as Lawyer",
+      "question": "Who is JFK's brothers that  are lawyers?",
+      "sparql": "PREFIX ns: <http://rdf.freebase.com/ns/>\nSELECT DISTINCT ?x\nWHERE {\nFILTER (?x != ns:m.0d3k14)\nFILTER (!isLiteral(?x) OR lang(?x) = '' OR langMatches(lang(?x), 'en'))\nns:m.0d3k14 ns:people.person.sibling_s ?y .\n?y ns:people.sibling_relationship.sibling ?x .\n?x ns:people.person.gender ns:m.05zppz .\n?x ns:people.person.profession ns:m.04gc2 . \n}",
+      "webqsp_ID": "WebQTest-743",
+      "webqsp_question": "what was the name of jfk 's brothers",
+      "topic_entity": {
+        "m.0d3k14": "John F. Kennedy",
+        "m.05zppz": "Male",
+        "m.04gc2": "Lawyer"
+      },
+      "answer": "Robert F. Kennedy",
+      "qid_topic_entity": {
+        "Q9696": "John F. Kennedy",
+        "Q44148": "Male",
+        "Q40348": "Lawyer"
+      }
+    },
+    "question": "Who is JFK's brothers that  are lawyers?",
+    "query_subgraph": {
+      "query_type": "2-hop",
+      "anchor_entity": "JFK",
+      "steps": [
+        {
+          "step_id": 1,
+          "head": "JFK",
+          "relation": "has_brother",
+          "tail": "?brother"
+        },
+        {
+          "step_id": 2,
+          "head": "?brother",
+          "relation": "profession",
+          "tail": "?profession"
+        }
+      ],
+      "description": "First find JFK's brothers (variable ?brother), then filter those brothers who have the profession 'lawyer' (variable ?profession)."
+    },
+    "processed_at": "2026-01-20T10:48:29.133466"
+  },
+  {
+    "original_data": {
+      "ID": "WebQTrn-894_e3c4122ea6dc0f84bf391e224fb130fa",
+      "compositionality_type": "conjunction",
+      "created": "2017-10-25T23:21:31",
+      "machine_question": "what inspired scott fitzgerald and is subject of the film Tom & Viv",
+      "question": "This subject of the film \"Tom & Viv\" was an inspiration to F. Scott Fitzgerald.?",
+      "sparql": "PREFIX ns: <http://rdf.freebase.com/ns/>\nSELECT DISTINCT ?x\nWHERE {\nFILTER (?x != ns:m.02zjd)\nFILTER (!isLiteral(?x) OR lang(?x) = '' OR langMatches(lang(?x), 'en'))\nns:m.02zjd ns:influence.influence_node.influenced_by ?x .\n?x ns:film.film_subject.films ns:m.03bxnf . \n}",
+      "webqsp_ID": "WebQTrn-894",
+      "webqsp_question": "what inspired scott fitzgerald",
+      "topic_entity": {
+        "m.02zjd": "F. Scott Fitzgerald",
+        "m.03bxnf": "Tom & Viv"
+      },
+      "answer": "T. S. Eliot",
+      "qid_topic_entity": {
+        "Q93354": "F. Scott Fitzgerald",
+        "Q559429": "Tom & Viv"
+      }
+    },
+    "question": "This subject of the film \"Tom & Viv\" was an inspiration to F. Scott Fitzgerald.?",
+    "query_subgraph": {
+      "query_type": "2-hop",
+      "anchor_entity": "Tom & Viv",
+      "steps": [
+        {
+          "step_id": 1,
+          "head": "Tom & Viv",
+          "relation": "subject",
+          "tail": "?subject"
+        },
+        {
+          "step_id": 2,
+          "head": "?subject",
+          "relation": "inspired",
+          "tail": "F. Scott Fitzgerald"
+        }
+      ],
+      "description": "First find the subject of the film 'Tom & Viv' (variable ?subject), then verify that this subject was an inspiration to F. Scott Fitzgerald."
+    },
+    "processed_at": "2026-01-20T10:48:34.949015"
+  },
+  {
+    "original_data": {
+      "ID": "WebQTest-1234_5d4f19710445c6dcee021e0282b06e1d",
+      "compositionality_type": "composition",
+      "created": "2018-02-13T04:56:03",
+      "machine_question": "what business did the architect that desinged Edgar Thomson Steel Works dominate",
+      "question": "What business was the person who designed Edgar Thomson Steel Works proficient in?",
+      "sparql": "PREFIX ns: <http://rdf.freebase.com/ns/>\nSELECT DISTINCT ?x\nWHERE {\nFILTER (?x != ?c)\nFILTER (!isLiteral(?x) OR lang(?x) = '' OR langMatches(lang(?x), 'en'))\n?c ns:architecture.architect.structures_designed ns:m.026z765 . \n?c ns:base.kwebbase.kwtopic.disciplines ?x .\n}\n",
+      "webqsp_ID": "WebQTest-1234",
+      "webqsp_question": "what business did andrew carnegie dominate",
+      "topic_entity": {
+        "m.026z765": "Edgar Thomson Steel Works"
+      },
+      "answer": "financier",
+      "qid_topic_entity": {
+        "Q5337490": "Edgar Thomson Steel Works"
+      }
+    },
+    "question": "What business was the person who designed Edgar Thomson Steel Works proficient in?",
+    "query_subgraph": {
+      "query_type": "2-hop",
+      "anchor_entity": "Edgar Thomson Steel Works",
+      "steps": [
+        {
+          "step_id": 1,
+          "head": "Edgar Thomson Steel Works",
+          "relation": "designed_by",
+          "tail": "?person"
+        },
+        {
+          "step_id": 2,
+          "head": "?person",
+          "relation": "proficient_in_business",
+          "tail": "?business"
+        }
+      ],
+      "description": "First find the person who designed Edgar Thomson Steel Works (variable ?person), then query what business that person was proficient in (?business)."
+    },
+    "processed_at": "2026-01-20T10:48:40.838981"
+  },
+  {
+    "original_data": {
+      "ID": "WebQTrn-1077_45781dd387399935b17fe24f0b56ec3f",
+      "compositionality_type": "conjunction",
+      "created": "2018-02-12T21:40:31",
+      "machine_question": "what religions are practiced in afghanistan and the religion text is Holy Quran",
+      "question": "The Holy Quran is the religious text of which religion that is observed in Afghanistan?",
+      "sparql": "PREFIX ns: <http://rdf.freebase.com/ns/>\nSELECT DISTINCT ?x\nWHERE {\nFILTER (?x != ns:m.0jdd)\nFILTER (!isLiteral(?x) OR lang(?x) = '' OR langMatches(lang(?x), 'en'))\nns:m.0jdd ns:location.statistical_region.religions ?y .\n?y ns:location.religion_percentage.religion ?x .\n?x ns:religion.religion.texts ns:m.0fdzrc . \n}",
+      "webqsp_ID": "WebQTrn-1077",
+      "webqsp_question": "what religions are practiced in afghanistan",
+      "topic_entity": {
+        "m.0jdd": "Afghanistan",
+        "m.0fdzrc": "Holy Quran"
+      },
+      "answer": "Sunni Islam",
+      "qid_topic_entity": {
+        "Q889": "Afghanistan",
+        "Q5885880": "Holy Quran"
+      }
+    },
+    "question": "The Holy Quran is the religious text of which religion that is observed in Afghanistan?",
+    "query_subgraph": {
+      "query_type": "2-hop",
+      "anchor_entity": "The Holy Quran",
+      "steps": [
+        {
+          "step_id": 1,
+          "head": "The Holy Quran",
+          "relation": "is_religious_text_of",
+          "tail": "?religion"
+        },
+        {
+          "step_id": 2,
+          "head": "?religion",
+          "relation": "is_observed_in",
+          "tail": "?country"
+        }
+      ],
+      "description": "First find the religion for which The Holy Quran is the religious text (variable ?religion), then verify that this religion is observed in Afghanistan (variable ?country should match Afghanistan)."
+    },
+    "processed_at": "2026-01-20T10:48:47.051813"
+  }
+]
