@@ -1,10 +1,11 @@
+import os
 import json
 from openai import OpenAI # 如果是用 DeepSeek API
 from promt_v0_1.querygraph import querygraph_prompt
 # 配置你的 DeepSeek API
 # 如果是本地模型（如 Ollama 或 vLLM），base_url 和 api_key 需相应修改
 client = OpenAI(
-    api_key="sk-a0919450e5f347168997c633b6c65a80", 
+    api_key=os.environ["DEEPSEEK_API_KEY"], 
     base_url="https://api.deepseek.com/v1" 
 )
 
