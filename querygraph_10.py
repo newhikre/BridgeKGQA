@@ -1,3 +1,4 @@
+import os
 import json
 import random
 from openai import OpenAI
@@ -6,7 +7,7 @@ from datetime import datetime
 
 # 配置你的 DeepSeek API
 client = OpenAI(
-    api_key="sk-a0919450e5f347168997c633b6c65a80", 
+    api_key=os.environ["DEEPSEEK_API_KEY"], 
     base_url="https://api.deepseek.com/v1" 
 )
 
